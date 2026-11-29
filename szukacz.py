@@ -249,6 +249,8 @@ def pasuje(g):
         return False
     if C.MIN_METRAZ and g["metraz"] and g["metraz"] < C.MIN_METRAZ:
         return False
+    if g["pokoje"].startswith("1") and (g["metraz"] or 0) < getattr(C, "MIN_METRAZ_1POK", 30):
+        return False
     return True
 
 
@@ -278,7 +280,7 @@ def wiadomosc(g, obnizka_z=None):
         info.append(f"{g['metraz']:g} m²")
         info.append(f"{r / g['metraz']:.0f} zł/m²")
     if g["pokoje"]:
-        info.append(e(g["pokoje"]))
+        info.append(e(g["pokoje"]) + (" (sprawdź układ – może mieć oddzielną sypialnię)" if g["pokoje"].startswith("1") else ""))
     if info:
         linie.append("📐 " + " · ".join(info))
     if miejsce:

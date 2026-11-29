@@ -15,7 +15,11 @@ TOLERANCJA = 200
 
 # Liczba pokoi (OLX: "one", "two", "three"; Otodom: "ONE", "TWO", "THREE")
 POKOJE_OLX = ["two"]
-POKOJE_OTODOM = ["TWO"]
+POKOJE_OTODOM = ["ONE", "TWO"]
+
+# Mieszkania 1-pokojowe tylko od takiego metrażu (często mają sypialnię
+# oddzieloną drzwiami przesuwnymi, więc w praktyce są jak 2 pokoje)
+MIN_METRAZ_1POK = 30
 
 # Minimalny metraż (0 = bez znaczenia)
 MIN_METRAZ = 0
