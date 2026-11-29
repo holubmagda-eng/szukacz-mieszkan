@@ -367,7 +367,12 @@ def main():
             return
 
     znalezione = []
-    for nazwa, funkcja in [("OLX", szukaj_olx), ("Otodom", szukaj_otodom)]:
+    zrodla = []
+    if getattr(C, "WLACZ_OLX", True):
+        zrodla.append(("OLX", szukaj_olx))
+    if getattr(C, "WLACZ_OTODOM", True):
+        zrodla.append(("Otodom", szukaj_otodom))
+    for nazwa, funkcja in zrodla:
         try:
             wynik = funkcja()
             print(f"{nazwa}: pobrano {len(wynik)} ogłoszeń")

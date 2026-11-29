@@ -2,6 +2,10 @@
 #  USTAWIENIA SZUKACZA – tu zmieniasz wszystko, czego szukasz
 # ============================================================
 
+# Które portale sprawdzać (OLX blokuje serwery GitHuba, więc na GitHubie wyłączony)
+WLACZ_OLX = False
+WLACZ_OTODOM = True
+
 # Maksymalnie ile płacisz miesięcznie RAZEM (najem + czynsz administracyjny)
 MAX_RAZEM = 3000
 
