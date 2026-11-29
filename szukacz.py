@@ -217,7 +217,10 @@ def szukaj_otodom():
         if not m:
             raise RuntimeError("Otodom: brak danych na stronie (zmiana strony albo blokada)")
         lista = znajdz_liste_ogloszen(json.loads(m.group(1))) or []
-        ogloszenia += [otodom_na_ogloszenie(a) for a in lista]
+        tu = [otodom_na_ogloszenie(a) for a in lista]
+        print(f"  Otodom {lok.split('/')[-1]}: {len(tu)} ogł., pasuje {sum(pasuje(g) for g in tu)}, "
+              f"prywatne {sum(g['prywatne'] for g in tu)}, <= limit razem {sum((razem(g) or 9e9) <= C.MAX_RAZEM + C.TOLERANCJA for g in tu)}")
+        ogloszenia += tu
         time.sleep(2)
     return ogloszenia
 
