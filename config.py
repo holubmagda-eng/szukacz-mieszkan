@@ -64,7 +64,7 @@ SLOWA_PLUS = ["metro", "metra", "koncertowa"]
 
 # Przy pierwszym uruchomieniu: ile najtańszych aktualnych ofert wysłać
 # (reszta zostanie tylko zapamiętana, żeby nie zasypać Cię wiadomościami)
-PIERWSZE_URUCHOMIENIE_MAX = 15
+PIERWSZE_URUCHOMIENIE_MAX = 50
 
 # Powiadamiać o obniżce ceny ogłoszenia, które już widziałeś
 POWIADAMIAJ_O_OBNIZKACH = True
