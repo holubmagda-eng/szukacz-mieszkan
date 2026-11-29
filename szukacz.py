@@ -201,27 +201,34 @@ def szukaj_otodom():
     ogloszenia = []
     for lok in C.OTODOM_LOKALIZACJE:
         url = f"https://www.otodom.pl/pl/wyniki/wynajem/mieszkanie/{lok}"
-        p = {
-            "limit": 72,
-            "priceMax": C.MAX_RAZEM + C.TOLERANCJA,
-            "roomsNumber": "[" + ",".join(C.POKOJE_OTODOM) + "]",
-            "by": "LATEST",
-            "direction": "DESC",
-            "viewType": "listing",
-        }
-        if C.TYLKO_PRYWATNE:
-            p["ownerTypeSingleSelect"] = "PRIVATE"
-        r = sesja.get(url, params=p, timeout=30)
-        r.raise_for_status()
-        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
-        if not m:
-            raise RuntimeError("Otodom: brak danych na stronie (zmiana strony albo blokada)")
-        lista = znajdz_liste_ogloszen(json.loads(m.group(1))) or []
-        tu = [otodom_na_ogloszenie(a) for a in lista]
-        print(f"  Otodom {lok.split('/')[-1]}: {len(tu)} ogł., pasuje {sum(pasuje(g) for g in tu)}, "
-              f"prywatne {sum(g['prywatne'] for g in tu)}, <= limit razem {sum((razem(g) or 9e9) <= C.MAX_RAZEM + C.TOLERANCJA for g in tu)}")
+        tu = []
+        for strona in range(1, 6):
+            p = {
+                "limit": 72,
+                "page": strona,
+                "priceMax": C.MAX_RAZEM + C.TOLERANCJA,
+                "roomsNumber": "[" + ",".join(C.POKOJE_OTODOM) + "]",
+                "by": "LATEST",
+                "direction": "DESC",
+                "viewType": "listing",
+            }
+            if C.TYLKO_PRYWATNE:
+                p["ownerTypeSingleSelect"] = "PRIVATE"
+            r = sesja.get(url, params=p, timeout=30)
+            r.raise_for_status()
+            m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
+            if not m:
+                raise RuntimeError("Otodom: brak danych na stronie (zmiana strony albo blokada)")
+            lista = znajdz_liste_ogloszen(json.loads(m.group(1))) or []
+            nowe = [otodom_na_ogloszenie(a) for a in lista]
+            ids = {g["id"] for g in tu}
+            nowe = [g for g in nowe if g["id"] not in ids]
+            tu += nowe
+            time.sleep(2)
+            if len(lista) < 60 or not nowe:
+                break
+        print(f"  Otodom {lok.split('/')[-1]}: {len(tu)} ogł., pasuje {sum(pasuje(g) for g in tu)}")
         ogloszenia += tu
-        time.sleep(2)
     return ogloszenia
 
 
